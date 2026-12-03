@@ -1,0 +1,123 @@
+---
+import { Image } from "astro:assets";
+import { projects, byYear, linkLabel } from "../data/projects";
+
+const groups = byYear(projects);
+---
+
+<div class="work">
+  {
+    groups.map(([year, items]) => (
+      <section class="year" aria-label={year === "Undated" ? "Undated projects" : `Projects from ${year}`}>
+        <h3 class="year-label">{year}</h3>
+        <ul class="rows">
+          {items.map((p) => (
+            <li>
+              <details class="row" name="project">
+                <summary>
+                  <span class="row-title">{p.title}</span>
+                  <span class="row-text">{p.text}</span>
+                  <span class="row-kind">{p.kind}</span>
+                  <svg class="row-toggle" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 2v12M2 8h12" />
+                  </svg>
+                </summary>
+                <div class="row-body">
+                  <Image src={p.image} alt={`Screenshot of ${p.title}`} widths={[600, 1100]} sizes="(min-width: 56rem) 40rem, 100vw" loading="lazy" />
+                  {p.href ? (
+                    <a class="link" href={p.href} target="_blank" rel="noopener">
+                      {linkLabel(p.href)}
+                    </a>
+                  ) : (
+                    <p class="no-link">Not publicly available.</p>
+                  )}
+                </div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .year {
+    display: grid;
+    border-top: 1px solid var(--rule);
+  }
+  .year-label {
+    margin: 0;
+    padding-top: 1.25rem;
+    color: var(--amber);
+    font-size: var(--step-1);
+    font-weight: 700;
+    font-variation-settings: "wdth" 72;
+    font-feature-settings: "tnum" 1;
+    line-height: 1.2;
+  }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li + li { border-top: 1px solid var(--rule); }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1rem;
+    padding-block: 1.125rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+
+  .row-title {
+    font-size: var(--step-1);
+    font-weight: 600;
+    font-variation-settings: "wdth" 88;
+    line-height: 1.25;
+    transition: color 0.15s;
+  }
+  .row-text { grid-column: 1 / -1; color: var(--mist); max-width: var(--measure); }
+  .row-kind { grid-column: 1; grid-row: 3; font-size: var(--step--1); color: var(--mist); }
+  .row-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    width: 1rem;
+    height: 1rem;
+    margin-top: 0.3rem;
+    stroke: var(--mist);
+    stroke-width: 1.5;
+    fill: none;
+    transition: transform 0.25s ease, stroke 0.15s;
+  }
+  summary:hover .row-title { color: var(--amber); }
+  summary:hover .row-toggle { stroke: var(--amber); }
+  .row[open] .row-toggle { transform: rotate(45deg); stroke: var(--amber); }
+  .row[open] .row-title { color: var(--amber); }
+
+  .row-body {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    padding-bottom: 1.75rem;
+  }
+  .row[open] .row-body { animation: reveal 0.3s ease-out; }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(-0.375rem); }
+  }
+  .row-body :global(img) { width: 100%; max-width: 40rem; }
+  .no-link { margin: 0; color: var(--mist); font-size: var(--step--1); }
+
+  @media (min-width: 56rem) {
+    .year { grid-template-columns: 9rem 1fr; }
+    /* The year stays in view while you scroll through its projects. */
+    .year-label { position: sticky; top: 0; align-self: start; padding-block: 1.25rem; }
+    summary {
+      grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.6fr) 9rem 1rem;
+      gap: 2rem;
+      align-items: baseline;
+    }
+    .row-text, .row-kind, .row-toggle { grid-column: auto; grid-row: auto; }
+    .row-toggle { align-self: center; margin-top: 0; }
+    .row-body { padding-left: 0; }
+  }
+</style>
