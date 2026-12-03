@@ -6,6 +6,19 @@ import thumbNnGame from "../assets/img/thumbnail-18.png";
 import thumbDental from "../assets/img/thumbnail-17.png";
 import thumbIntervalMaster from "../assets/img/thumbnail-13.png";
 import thumbPhotoTrap from "../assets/img/thumbnail-10.png";
+import thumbHumaniza from "../assets/img/thumbnail-16.png";
+import thumbArduino from "../assets/img/thumbnail-12.png";
+import thumb1942 from "../assets/img/thumbnail-11.png";
+import thumbSwimmer from "../assets/img/thumbnail-8.png";
+import thumbTriatlonOld from "../assets/img/thumbnail-7.png";
+import thumbWordlist from "../assets/img/thumbnail-4.png";
+import thumbMailbox from "../assets/img/thumbnail-2.png";
+import thumbDontMiss from "../assets/img/thumbnail-3.png";
+import thumbWebove from "../assets/img/thumbnail-5.png";
+import thumbTron from "../assets/img/thumbnail-6.png";
+import thumbTriatlon from "../assets/img/thumbnail-1.jpg";
+import thumbNomad from "../assets/img/thumbnail-15.png";
+import thumbJournal from "../assets/img/thumbnail-14.png";
 
 export type ProjectType = "Web" | "App" | "Game" | "CLI" | "ML" | "Hardware";
 
@@ -20,11 +33,10 @@ export interface Project {
   year?: number;
   /** Short standout fact shown on the card, e.g. a download count. */
   highlight?: string;
-}
-
-export interface FeaturedProject extends Project {
   image: ImageMetadata;
 }
+
+export type FeaturedProject = Project;
 
 /** Shown as large cards, in this order (newest first). */
 export const featuredProjects: FeaturedProject[] = [
@@ -90,6 +102,7 @@ export const featuredProjects: FeaturedProject[] = [
 export const otherProjects: Project[] = [
   {
     title: "humaniza-palabras.es",
+    image: thumbHumaniza,
     description: "Paraphrases Spanish text to make it sound more human and natural.",
     type: "Web",
     stack: ["Vite"],
@@ -98,6 +111,7 @@ export const otherProjects: Project[] = [
   },
   {
     title: "Arduino maze robot",
+    image: thumbArduino,
     description: "Assembled a pre-designed robot and programmed it to solve a simple maze for a university class.",
     type: "Hardware",
     stack: ["Arduino"],
@@ -106,6 +120,7 @@ export const otherProjects: Project[] = [
   },
   {
     title: "1942",
+    image: thumb1942,
     description: "1942-inspired game built in the retro engine Pyxel for a university assignment.",
     type: "Game",
     stack: ["Python", "Pyxel"],
@@ -114,6 +129,7 @@ export const otherProjects: Project[] = [
   },
   {
     title: "Swimmer stopwatch",
+    image: thumbSwimmer,
     description: "Web-based stopwatch for timing two swimmers.",
     type: "Web",
     stack: [],
@@ -122,6 +138,7 @@ export const otherProjects: Project[] = [
   },
   {
     title: "jurankovi-triatlon.cz (2021 design)",
+    image: thumbTriatlonOld,
     description: "Earlier design of the family triathlon website.",
     type: "Web",
     stack: [],
@@ -130,6 +147,7 @@ export const otherProjects: Project[] = [
   },
   {
     title: "Wordlist generator",
+    image: thumbWordlist,
     description: "Creates password-cracking wordlists from a target's personal information like name and birthdate.",
     type: "CLI",
     stack: ["Python"],
@@ -138,6 +156,7 @@ export const otherProjects: Project[] = [
   },
   {
     title: "Mailbox destroyer",
+    image: thumbMailbox,
     description: "Single-player game where you drive a bus into mailboxes.",
     type: "Game",
     stack: ["Unity"],
@@ -146,6 +165,7 @@ export const otherProjects: Project[] = [
   },
   {
     title: "Don't miss",
+    image: thumbDontMiss,
     description: "Single-player browser game. One missed shot and you're dead.",
     type: "Game",
     stack: ["JavaScript", "p5.js"],
@@ -154,6 +174,7 @@ export const otherProjects: Project[] = [
   },
   {
     title: "Webové frameworky",
+    image: thumbWebove,
     description: "School project website about ReactJS, jQuery and Bootstrap.",
     type: "Web",
     stack: [],
@@ -162,6 +183,7 @@ export const otherProjects: Project[] = [
   },
   {
     title: "Tron arcade",
+    image: thumbTron,
     description: "My first JavaScript game: a two-player game inspired by the Tron arcade.",
     type: "Game",
     stack: ["JavaScript"],
@@ -170,6 +192,7 @@ export const otherProjects: Project[] = [
   },
   {
     title: "jurankovi-triatlon.cz",
+    image: thumbTriatlon,
     description: "Personal site with my sister's and my sport photos and results.",
     type: "Web",
     stack: [],
@@ -177,12 +200,14 @@ export const otherProjects: Project[] = [
   },
   {
     title: "Digital Nomad Trips",
+    image: thumbNomad,
     description: "Web app that helps digital nomads find the best trips.",
     type: "Web",
     stack: ["Python", "Flask"],
   },
   {
     title: "Simple Journal",
+    image: thumbJournal,
     description: "Very simple journaling app. Available on Google Play.",
     type: "App",
     stack: ["React Native"],
