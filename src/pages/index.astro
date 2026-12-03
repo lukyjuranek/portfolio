@@ -153,7 +153,7 @@ import bluebee from "../assets/img/bluebee.png";
     .name span { display: block; }
   }
 
-  /* ---------- Cover photo: navy-to-white duotone ---------- */
+  /* ---------- Cover photo: black and white ---------- */
   .cover {
     position: relative;
     margin: 0;
@@ -168,14 +168,6 @@ import bluebee from "../assets/img/bluebee.png";
     object-position: 20% 35%;
     filter: grayscale(1) contrast(1.05);
   }
-  .cover::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--ink);
-    mix-blend-mode: screen;
-  }
-
   /* ---------- Intro ---------- */
   .intro {
     display: grid;
@@ -244,10 +236,10 @@ import bluebee from "../assets/img/bluebee.png";
     background: var(--chalk);
     color: var(--ink);
     padding-block: clamp(3.5rem, 9vw, 7rem) 2rem;
-    --rule: #c9d1e2;
+    --rule: #cfcfcf;
   }
   .contact .link { text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent); }
-  .contact .link:hover { color: #1d4ed8; text-decoration-color: currentColor; }
+  .contact .link:hover { text-decoration-color: currentColor; text-decoration-thickness: 2.5px; }
   .contact :focus-visible { outline-color: var(--ink); }
   .email {
     display: block;
@@ -274,6 +266,6 @@ import bluebee from "../assets/img/bluebee.png";
     padding-top: 1.25rem;
     border-top: 1px solid var(--rule);
     font-size: var(--step--1);
-    color: #4c5a7a;
+    color: #5c5c5c;
   }
 </style>
