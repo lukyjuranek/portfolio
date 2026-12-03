@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Navigation from "../components/Navigation.astro";
 import StartupCard from "../components/StartupCard.astro";
@@ -8,6 +8,9 @@ import ProjectList from "../components/ProjectList.astro";
 import { featuredProjects, otherProjects, byYearDesc } from "../data/projects";
 import coverImg from "../assets/img/cover-bw.jpg";
 import bluebeeImg from "../assets/img/bluebee.png";
+
+const coverImage = await getImage({ src: coverImg, width: 2560, format: "webp" });
+const coverUrl = `url(${coverImage.src})`;
 
 const sortedFeatured = [...featuredProjects].sort(byYearDesc);
 const sortedOther = [...otherProjects].sort(byYearDesc);
@@ -19,46 +22,28 @@ const sectionLabel = "mb-8 text-xs font-medium uppercase tracking-widest text-gr
   <Navigation />
 
   <!-- Hero -->
-  <header id="top" class="relative isolate flex h-[72svh] min-h-[520px] items-end overflow-hidden text-white md:h-[640px] md:items-center lg:h-[680px]">
-    <Image
-      src={coverImg}
-      alt=""
-      widths={[1280, 1920, 2560, 3200, 4096]}
-      sizes="(min-width: 1920px) 100vw, (min-width: 1024px) 1710px, (min-width: 768px) 1610px, 190svh"
-      loading="eager"
-      fetchpriority="high"
-      class="absolute inset-0 -z-20 h-full w-full object-cover object-[32%_center] md:object-left"
-    />
-    <!-- Top fade keeps the nav legible; bottom fade blends into the page. -->
-    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-black/60 via-black/10 to-black" aria-hidden="true"></div>
-    <!-- On larger screens, darken the right side where the text sits. -->
-    <div class="absolute inset-0 -z-10 hidden bg-gradient-to-r from-transparent via-black/20 to-black/80 md:block" aria-hidden="true"></div>
-
-    <div class="mx-auto w-full max-w-5xl px-5 pb-14 sm:px-6 md:px-8 md:pb-0">
-      <div class="md:ml-auto md:w-[44%]">
-        <h1 class="mb-3 text-5xl font-semibold tracking-tight sm:text-6xl">Lukas Juranek</h1>
-        <p class="mb-8 text-lg text-gray-300 sm:text-xl">Data Science Student & Entrepreneur</p>
-        <div class="flex flex-wrap gap-3">
-          <a
-            href="#projects"
-            class="inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 text-sm font-medium text-black transition-colors duration-200 hover:bg-gray-200 sm:text-base"
-          >
-            View projects
-          </a>
-          <a
-            href="#contact"
-            class="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-2.5 text-sm text-white transition-colors duration-200 hover:border-white/40 hover:bg-white/10 sm:text-base"
-          >
-            Contact me
-          </a>
-        </div>
-      </div>
+  <header id="top" class="header-with-cover relative px-4 pb-16 pt-28 text-center text-white sm:pb-24 sm:pt-32 md:pb-32 md:pt-40">
+    <h1 class="mb-3 text-4xl font-semibold tracking-tight sm:mb-4 sm:text-5xl md:text-6xl">Lukas Juranek</h1>
+    <p class="text-md mb-8 font-light text-gray-400 sm:mb-10 sm:text-xl">Data Science Student & Entrepreneur</p>
+    <div class="mx-auto flex max-w-xs flex-col justify-center gap-3 sm:flex-row sm:gap-4 md:max-w-none">
+      <a
+        href="#projects"
+        class="inline-flex items-center justify-center rounded-full bg-white px-6 py-2.5 text-sm font-medium text-black transition-all duration-200 hover:bg-gray-200 sm:px-8 sm:py-3 sm:text-base"
+      >
+        View Projects
+      </a>
+      <a
+        href="#contact"
+        class="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-2.5 text-sm text-white transition-all duration-200 hover:border-white/30 hover:bg-white/10 sm:px-8 sm:py-3 sm:text-base"
+      >
+        Contact me
+      </a>
     </div>
   </header>
 
-  <main class="mx-auto flex max-w-5xl flex-col px-5 sm:px-6 md:px-8">
+  <main class="mx-auto flex max-w-5xl flex-col px-5 pt-4 sm:px-6 md:px-8">
     <!-- About -->
-    <section id="about" class="pb-16 pt-10 sm:pb-20" data-reveal>
+    <section id="about" class="pb-16 pt-4 sm:pb-20" data-reveal>
       <p class="mb-6 max-w-2xl text-lg leading-relaxed text-gray-300">
         I love building software, especially web and mobile apps, and I enjoy exploring UI design. I'm really excited about
         machine learning and AI, and I'm also very interested in entrepreneurship and building businesses that make a meaningful
@@ -129,7 +114,6 @@ const sectionLabel = "mb-8 text-xs font-medium uppercase tracking-widest text-gr
         title="Bluebee"
         role="Co-founder"
         text="My first startup: a Tinder-like property platform with real users on iOS and Android. Tenants use filters to find the right property, and landlords get a better sense of who is interested thanks to detailed profiles. I built it with my co-founder Daniel Totolici."
-        tags={["iOS", "Android"]}
       />
     </section>
 
@@ -189,3 +173,17 @@ const sectionLabel = "mb-8 text-xs font-medium uppercase tracking-widest text-gr
     </section>
   </main>
 </BaseLayout>
+
+<style define:vars={{ coverUrl }}>
+  .header-with-cover {
+    background-image:
+      linear-gradient(to bottom, transparent 0%, transparent 60%, rgba(0, 0, 0, 1) 100%),
+      radial-gradient(ellipse at center, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.8) 100%),
+      radial-gradient(ellipse at center, rgba(30, 58, 138, 0.3) 0%, rgba(30, 58, 138, 0.5) 100%),
+      var(--coverUrl);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 50vh;
+  }
+</style>
