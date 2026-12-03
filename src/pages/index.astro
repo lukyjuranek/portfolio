@@ -7,265 +7,105 @@ import bluebee from "../assets/img/bluebee.png";
 ---
 
 <BaseLayout title="Lukas Juranek">
-  <header class="hero">
-    <nav class="wrap nav" aria-label="Main">
-      <a class="nav-home" href="/">lukasjuranek.com</a>
-      <ul>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#bluebee">Bluebee</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="/docs/CV-Lukas-Juranek.pdf">Resume</a></li>
-      </ul>
-    </nav>
-
-    <h1 class="wrap name">
-      <span>Lukas</span> <span>Juranek</span>
-    </h1>
-
-    <figure class="cover">
-      <Image
-        src={cover}
-        alt="Lukas riding a road bike through a valley with mountains behind"
-        widths={[800, 1400, 2200]}
-        sizes="100vw"
-        loading="eager"
-      />
-    </figure>
-
-    <div class="wrap intro">
-      <p class="lede">
-        I study data science at UC3M in Madrid and build software on the side, mostly web and mobile apps, sometimes games.
-      </p>
-      <div class="intro-aside">
-        <p>
-          I care about good interface design and about building businesses that make a real difference. My first one is
-          <a class="link" href="#bluebee">Bluebee</a>.
-        </p>
-        <dl class="now">
-          <div>
-            <dt>Studying</dt>
-            <dd>Data Science, <a class="link" href="https://www.uc3m.es" target="_blank" rel="noopener">Universidad Carlos III de Madrid</a></dd>
-          </div>
-          <div>
-            <dt>Working</dt>
-            <dd>Data engineering intern at Recursos en la Red (Prensa Ibérica)</dd>
-          </div>
-          <div>
-            <dt>Elsewhere</dt>
-            <dd>
-              <a class="link" href="https://github.com/lukyjuranek" target="_blank" rel="noopener">GitHub</a>,
-              <a class="link" href="https://www.linkedin.com/in/lukasjuranek" target="_blank" rel="noopener">LinkedIn</a>,
-              <a class="link" href="/docs/CV-Lukas-Juranek.pdf" target="_blank" rel="noopener">resume (PDF)</a>
-            </dd>
-          </div>
-        </dl>
-      </div>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="container nav">
+    <a class="wordmark" href="/" aria-label="Lukas Juranek, home">Lukas Juranek</a>
+    <ul class="nav-links">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#bluebee">Bluebee</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </header>
 
   <main id="main">
-    <section id="bluebee" class="wrap bluebee" aria-labelledby="bluebee-title">
-      <a class="bluebee-shot" href="https://bluebee.es" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <Image src={bluebee} alt="" widths={[700, 1400]} sizes="(min-width: 78rem) 72rem, 100vw" />
-      </a>
-      <div class="bluebee-copy">
-        <h2 id="bluebee-title" class="section-title">Bluebee</h2>
-        <div>
-          <p>
-            My first startup: a swipe-to-match property app for renting, live on iOS and Android with real users. Tenants filter
-            their way to the right flat, and landlords see detailed profiles of everyone who's interested.
-          </p>
-          <p>I build it with my co-founder, Daniel Totolici.</p>
-          <p><a class="link" href="https://bluebee.es" target="_blank" rel="noopener">Visit bluebee.es</a></p>
-        </div>
+    <section class="container hero" aria-labelledby="name">
+      <h1 id="name">Lukas Juranek</h1>
+      <p class="lead">Data science student and entrepreneur.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#contact">Contact me</a>
+        <a class="btn" href="#projects">View projects</a>
       </div>
     </section>
 
-    <section id="projects" class="wrap projects" aria-labelledby="projects-title">
-      <div class="projects-head">
-        <h2 id="projects-title" class="section-title">Projects</h2>
-        <p>Things I've built since 2018, newest first. Open one to see it.</p>
+    <section id="projects" class="container index" aria-labelledby="projects-title">
+      <div class="index-head">
+        <h2 id="projects-title">Projects, 2018 to 2026</h2>
+        <p>Newest first.</p>
       </div>
       <WorkList />
     </section>
+
+    <section id="bluebee" class="case" aria-labelledby="bluebee-title">
+      <div class="container case-grid">
+        <div class="case-copy">
+          <h2 id="bluebee-title">Bluebee</h2>
+          <p class="lead">
+            My first startup, a Tinder-like property platform with real users on iOS and Android. Tenants can use filters to find the
+            perfect property and landlords can get a better sense of the interested people thanks to their detailed profiles. I build
+            this project with my co-founder Daniel Totolici.
+          </p>
+          <a class="btn" href="https://bluebee.es" target="_blank" rel="noopener">Visit bluebee.es</a>
+        </div>
+        <a class="case-shot" href="https://bluebee.es" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <Image src={bluebee} alt="" widths={[700, 1400]} sizes="(min-width: 60rem) 56vw, 100vw" loading="lazy" />
+        </a>
+      </div>
+    </section>
+
+    <section id="university" class="container now" aria-labelledby="now-title">
+      <div class="now-grid">
+        <figure class="portrait" data-slot="portrait" data-alt="Lukas on his road bike">
+          <Image src={cover} alt="Lukas riding a road bike in the mountains" widths={[800, 1400]} sizes="(min-width: 60rem) 50vw, 100vw" loading="lazy" />
+        </figure>
+        <div class="now-copy">
+          <h2 id="now-title">What I do now</h2>
+          <p>
+            I love building software, especially web and mobile apps, and I enjoy exploring UI design. I’m also very interested in
+            entrepreneurship and building businesses that make a meaningful impact.
+          </p>
+          <dl class="facts">
+            <div>
+              <dt>Studying</dt>
+              <dd>
+                <span class="school">
+                  Data Science at
+                  <a href="https://www.uc3m.es" target="_blank" rel="noopener"><img src="/img/uc3m-logo.svg" alt="UC3M logo" width="24" height="24" loading="lazy" /></a>
+                  <a class="link" href="https://www.uc3m.es" target="_blank" rel="noopener">UC3M</a>
+                </span>
+              </dd>
+            </div>
+            <div>
+              <dt>Working</dt>
+              <dd>Data Engineering Intern at Recursos en la Red (Prensa Ibérica)</dd>
+            </div>
+            <div>
+              <dt>Elsewhere</dt>
+              <dd>
+                <a class="link" href="https://github.com/lukyjuranek" target="_blank" rel="noopener">GitHub</a>,
+                <a class="link" href="https://www.linkedin.com/in/lukasjuranek" target="_blank" rel="noopener">LinkedIn</a>,
+                <a class="link" href="/docs/CV-Lukas-Juranek.pdf" target="_blank" rel="noopener">Resume</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer id="contact" class="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 id="contact-title" class="section-title">Say hello</h2>
-      <a class="email" href="mailto:hello@lukasjuranek.com">hello@<wbr />lukasjuranek.com</a>
-      <ul class="elsewhere">
+  <footer id="contact" class="close" aria-labelledby="contact-title">
+    <div class="container">
+      <h2 id="contact-title">Say hello</h2>
+      <a class="link close-mail" href="mailto:hello@lukasjuranek.com">hello@lukasjuranek.com</a>
+      <ul class="close-links">
+        <li><a class="link" href="mailto:lukasjuranek382@gmail.com">lukasjuranek382@gmail.com</a></li>
         <li><a class="link" href="https://github.com/lukyjuranek" target="_blank" rel="noopener">GitHub</a></li>
         <li><a class="link" href="https://www.linkedin.com/in/lukasjuranek" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a class="link" href="https://instagram.com/luky_juranek" target="_blank" rel="noopener">Instagram</a></li>
-        <li><a class="link" href="mailto:lukasjuranek382@gmail.com">lukasjuranek382@gmail.com</a></li>
       </ul>
-      <p class="colophon">© {new Date().getFullYear()} Lukas Juranek. Set in Archivo.</p>
+      <p class="signoff">
+        <span>Lukas Juranek, Madrid</span>
+        <span>© {new Date().getFullYear()}</span>
+      </p>
     </div>
   </footer>
 </BaseLayout>
-
-<style>
-  /* ---------- Nav ---------- */
-  .nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0.5rem 1.5rem;
-    padding-block: 1.25rem;
-    font-size: var(--step--1);
-    color: var(--mist);
-  }
-  .nav a { text-decoration: none; transition: color 0.15s; }
-  .nav a:hover { color: var(--chalk); }
-  .nav ul {
-    display: flex;
-    gap: 1.25rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  /* ---------- Name ---------- */
-  /* One line on wide screens, sized to the column; stacked on phones.
-     On load the name stretches from thin and narrow to heavy and wide. */
-  .name {
-    --size: min(calc((100vw - 2 * var(--gutter)) / 5.5), calc((78rem - 2 * var(--gutter)) / 5.5));
-    margin: clamp(2rem, 6vw, 4.5rem) auto clamp(1.25rem, 3vw, 2rem);
-    font-size: var(--size);
-    line-height: 0.86;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    font-variation-settings: "wdth" 72;
-    white-space: nowrap;
-    animation: stretch 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) both;
-  }
-  @keyframes stretch {
-    from { font-weight: 200; font-variation-settings: "wdth" 62; }
-    to { font-weight: 800; font-variation-settings: "wdth" 72; }
-  }
-  @media (max-width: 40rem) {
-    .name {
-      --size: calc((100vw - 2 * var(--gutter)) / 3.2);
-      white-space: normal;
-    }
-    .name span { display: block; }
-  }
-
-  /* ---------- Cover photo: black and white ---------- */
-  .cover {
-    position: relative;
-    margin: 0;
-    height: clamp(14rem, 30vw, 26rem);
-    overflow: hidden;
-    background: var(--ink);
-  }
-  .cover :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 20% 35%;
-    filter: grayscale(1) contrast(1.05);
-  }
-  /* ---------- Intro ---------- */
-  .intro {
-    display: grid;
-    gap: 2rem;
-    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(4rem, 9vw, 7rem);
-  }
-  .lede {
-    margin: 0;
-    max-width: 22ch;
-    font-size: var(--step-2);
-    line-height: 1.25;
-    font-weight: 500;
-    font-variation-settings: "wdth" 100;
-  }
-  .intro-aside { max-width: var(--measure); }
-  .intro-aside > p { margin: 0 0 1.75rem; color: var(--mist); }
-  .intro-aside > p .link { color: var(--chalk); }
-
-  .now { margin: 0; display: grid; gap: 0.875rem; }
-  .now div {
-    display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    gap: 1rem;
-    padding-top: 0.875rem;
-    border-top: 1px solid var(--rule);
-  }
-  .now dt { color: var(--mist); font-size: var(--step--1); padding-top: 0.15em; }
-  .now dd { margin: 0; }
-
-  @media (min-width: 56rem) {
-    .intro { grid-template-columns: 1fr 1fr; gap: 4rem; }
-    .lede { font-size: var(--step-3); line-height: 1.12; }
-  }
-
-  /* ---------- Bluebee ---------- */
-  .bluebee {
-    padding-block: clamp(3rem, 7vw, 6rem);
-    border-top: 1px solid var(--rule);
-  }
-  .bluebee-shot { display: block; margin-bottom: clamp(1.5rem, 4vw, 3rem); }
-  .bluebee-shot :global(img) { width: 100%; }
-  .bluebee-copy { display: grid; gap: 1.25rem; }
-  .bluebee-copy p { margin: 0 0 1rem; max-width: var(--measure); }
-  .bluebee-copy p:first-child { font-size: var(--step-1); line-height: 1.45; }
-  @media (min-width: 56rem) {
-    .bluebee-copy { grid-template-columns: 1fr 1fr; gap: 4rem; }
-  }
-
-  /* ---------- Projects ---------- */
-  .projects {
-    padding-block: clamp(3rem, 7vw, 6rem) clamp(4rem, 9vw, 8rem);
-    border-top: 1px solid var(--rule);
-  }
-  .projects-head {
-    display: grid;
-    gap: 0.75rem;
-    margin-bottom: clamp(2rem, 5vw, 3.5rem);
-  }
-  .projects-head p { margin: 0; color: var(--mist); }
-  @media (min-width: 56rem) {
-    .projects-head { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
-  }
-
-  /* ---------- Contact: the one light panel ---------- */
-  .contact {
-    background: var(--chalk);
-    color: var(--ink);
-    padding-block: clamp(3.5rem, 9vw, 7rem) 2rem;
-    --rule: #cfcfcf;
-  }
-  .contact .link { text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent); }
-  .contact .link:hover { text-decoration-color: currentColor; text-decoration-thickness: 2.5px; }
-  .contact :focus-visible { outline-color: var(--ink); }
-  .email {
-    display: block;
-    margin: 1.25rem 0 2.5rem;
-    font-size: clamp(2rem, 9.5vw, 7rem);
-    font-weight: 800;
-    font-variation-settings: "wdth" 66;
-    line-height: 0.95;
-    letter-spacing: -0.015em;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-  }
-  .email:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.08em; }
-  .elsewhere {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .colophon {
-    margin: clamp(3.5rem, 8vw, 6rem) 0 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--rule);
-    font-size: var(--step--1);
-    color: #5c5c5c;
-  }
-</style>

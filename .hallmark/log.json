@@ -1,0 +1,30 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Index-First",
+  "theme": "console",
+  "axes": "dark/grotesk-sans/chromatic-amber",
+  "hero": "Banner",
+  "nav": "edge-aligned",
+  "footer": "letter close",
+  "imagery": "user photo 1, product thumbnails 20",
+  "photos": [],
+  "entry": "index",
+  "sections": [
+   "hero",
+   "index",
+   "case band",
+   "split",
+   "close"
+  ],
+  "signature": "projects as a dated trail on one spine",
+  "waived": [
+   "7b",
+   "59"
+  ],
+  "prompt": "personal portfolio of a data science student and startup founder",
+  "date": "2026-12-03"
+ }
+]
