@@ -1,101 +1,108 @@
 ---
+const links = [
+  { href: "#startup", label: "Startup" },
+  { href: "#projects", label: "Projects" },
+  { href: "#contact", label: "Contact" },
+];
 ---
 
-<nav class="px-4 py-3 md:px-6 md:py-4 w-full text-white text-sm md:text-base bg-transparent absolute top-0 left-0 right-0 z-40">
-  <div class="container mx-auto flex items-center justify-end">
-    <div class="text-right hidden md:block">
-      <a href="/" class="ml-6 md:ml-8 text-gray-300 hover:text-white transition-colors duration-200">Home</a>
-      <a href="#projects" class="ml-6 md:ml-8 text-gray-300 hover:text-white transition-colors duration-200">Projects</a>
-      <a href="#contact" class="ml-6 md:ml-8 text-gray-300 hover:text-white transition-colors duration-200">Contact</a>
-    </div>
-    <div class="block md:hidden">
-      <button
-        id="mobile-menu-button"
-        class="relative flex items-center justify-center p-2 text-white hover:text-gray-300 transition-colors"
-        aria-label="Toggle menu"
+<nav
+  id="site-nav"
+  class="fixed inset-x-0 top-0 z-40 border-b border-transparent text-sm text-white transition-[background-color,border-color] duration-300"
+  aria-label="Main"
+>
+  <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-6 md:px-8">
+    <a href="#top" class="font-semibold tracking-tight text-white">Lukas Juranek</a>
+
+    <div class="hidden items-center gap-8 md:flex">
+      {links.map((link) => <a href={link.href} class="text-gray-300 transition-colors duration-200 hover:text-white">{link.label}</a>)}
+      <a
+        href="/docs/CV-Lukas-Juranek.pdf"
+        target="_blank"
+        rel="noopener"
+        class="rounded-full border border-white/20 px-4 py-1.5 text-white transition-colors hover:border-white/40 hover:bg-white/10"
+        >Resume</a
       >
-        <span class="relative inline-flex items-center justify-center w-8 h-8">
-          <svg id="menu-icon" class="h-8 w-8 absolute inset-0 z-10" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <title>Menu</title>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-          </svg>
-          <svg id="close-icon" class="h-8 w-8 hidden absolute inset-0 z-20" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
-            <title>Close</title>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </span>
-      </button>
     </div>
-  </div>
-  <div
-    id="mobile-menu"
-    class="pt-24 px-4 hidden md:hidden fixed top-0 left-0 w-full h-full bg-black/90 backdrop-blur-md z-10 flex flex-col mobile-menu-overlay"
-  >
-    <div class="flex-1 flex flex-col justify-start items-end px-4 pb-8">
-      <div class="flex flex-col space-y-8 items-end mobile-menu-links">
-        <a href="/" class="text-white hover:text-gray-300 transition-colors py-3 text-2xl font-medium text-right">Home</a>
-        <a href="#projects" class="text-white hover:text-gray-300 transition-colors py-3 text-2xl font-medium text-right">Projects</a>
-        <a href="#contact" class="text-white hover:text-gray-300 transition-colors py-3 text-2xl font-medium text-right">Contact</a>
-      </div>
-    </div>
+
+    <button
+      id="mobile-menu-button"
+      type="button"
+      class="relative -mr-2 flex items-center justify-center p-2 text-white md:hidden"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <svg id="menu-icon" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+      </svg>
+      <svg id="close-icon" class="hidden h-7 w-7" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+      </svg>
+    </button>
   </div>
 </nav>
 
+<div id="mobile-menu" class="mobile-menu-overlay fixed inset-0 z-30 hidden bg-black/95 px-5 pt-24 backdrop-blur-md md:hidden">
+  <div class="mobile-menu-links flex flex-col items-start gap-2">
+    {links.map((link) => <a href={link.href} class="py-3 text-3xl font-medium text-white">{link.label}</a>)}
+    <a href="/docs/CV-Lukas-Juranek.pdf" target="_blank" rel="noopener" class="py-3 text-3xl font-medium text-white">Resume</a>
+  </div>
+</div>
+
 <script is:inline>
-  // Mobile menu toggle
   (function () {
-    const mobileMenuButton = document.getElementById("mobile-menu-button");
-    const mobileMenuCloseButton = document.getElementById("mobile-menu-close-button");
-    const mobileMenu = document.getElementById("mobile-menu");
-    const menuIcon = document.getElementById("menu-icon");
-    const closeIcon = document.getElementById("close-icon");
+    var nav = document.getElementById("site-nav");
+    var button = document.getElementById("mobile-menu-button");
+    var menu = document.getElementById("mobile-menu");
+    var menuIcon = document.getElementById("menu-icon");
+    var closeIcon = document.getElementById("close-icon");
+    if (!nav || !button || !menu || !menuIcon || !closeIcon) return;
 
-    if (!mobileMenuButton || !mobileMenu || !menuIcon || !closeIcon) return;
+    // Solid background once the page is scrolled past the top of the hero.
+    function updateNav() {
+      nav.classList.toggle("nav-scrolled", window.scrollY > 24);
+    }
+    updateNav();
+    window.addEventListener("scroll", updateNav, { passive: true });
 
-    function toggleMenu(show) {
-      if (show) {
-        mobileMenu.classList.remove("hidden");
-        menuIcon.classList.add("hidden");
-        closeIcon.classList.remove("hidden");
-      } else {
-        mobileMenu.classList.add("hidden");
-        menuIcon.classList.remove("hidden");
-        closeIcon.classList.add("hidden");
-      }
+    function setOpen(open) {
+      menu.classList.toggle("hidden", !open);
+      menuIcon.classList.toggle("hidden", open);
+      closeIcon.classList.toggle("hidden", !open);
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.documentElement.classList.toggle("overflow-hidden", open);
     }
 
-    mobileMenuButton.addEventListener("click", function () {
-      const isHidden = mobileMenu.classList.contains("hidden");
-      toggleMenu(isHidden);
+    button.addEventListener("click", function () {
+      setOpen(menu.classList.contains("hidden"));
     });
-
-    // Close button in menu
-    if (mobileMenuCloseButton) {
-      mobileMenuCloseButton.addEventListener("click", function () {
-        toggleMenu(false);
-      });
-    }
-
-
-    // Close menu when clicking on a link
-    const menuLinks = mobileMenu.querySelectorAll("a");
-    menuLinks.forEach(function (link) {
+    menu.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", function () {
-        toggleMenu(false);
+        setOpen(false);
       });
     });
-
-    // Close menu when clicking outside
-    document.addEventListener("click", function (e) {
-      const target = e.target;
-      if (target && !mobileMenuButton.contains(target) && !mobileMenu.contains(target)) {
-        toggleMenu(false);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !menu.classList.contains("hidden")) {
+        setOpen(false);
+        button.focus();
       }
+    });
+    window.matchMedia("(min-width: 768px)").addEventListener("change", function (e) {
+      if (e.matches) setOpen(false);
     });
   })();
 </script>
 
 <style>
+  .nav-scrolled {
+    background-color: rgb(0 0 0 / 0.75);
+    border-bottom-color: rgb(255 255 255 / 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
   .mobile-menu-overlay {
     animation: menuFadeIn 0.2s ease-out;
   }
@@ -107,6 +114,7 @@
   .mobile-menu-links a:nth-child(1) { animation-delay: 0.05s; }
   .mobile-menu-links a:nth-child(2) { animation-delay: 0.1s; }
   .mobile-menu-links a:nth-child(3) { animation-delay: 0.15s; }
+  .mobile-menu-links a:nth-child(4) { animation-delay: 0.2s; }
 
   @keyframes menuFadeIn {
     from { opacity: 0; }
@@ -116,11 +124,18 @@
   @keyframes menuSlideIn {
     from {
       opacity: 0;
-      transform: translateX(20px);
+      transform: translateX(-12px);
     }
     to {
       opacity: 1;
       transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu-overlay,
+    .mobile-menu-links a {
+      animation: none;
     }
   }
 </style>

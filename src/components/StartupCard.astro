@@ -1,54 +1,66 @@
 ---
-import { Image } from 'astro:assets';
-import aroaImg from '../assets/img/aroa.png';
-import bluebeeImg from '../assets/img/bluebee.png';
+import { Image } from "astro:assets";
+import ArrowIcon from "./ArrowIcon.astro";
 
 interface Props {
   href: string;
-  src: string;
+  image: ImageMetadata;
   title: string;
+  role: string;
   text: string;
+  /** Platforms or stack, shown next to the role. Only list confirmed items. */
+  tags?: string[];
+  /** Short standout facts, e.g. "1,200 users". Only add confirmed numbers. */
+  facts?: string[];
 }
 
-const { href, src, title, text } = Astro.props;
-
-// Map image paths to imported images
-const imageMap: Record<string, ImageMetadata> = {
-  '/img/aroa.png': aroaImg,
-  '/img/bluebee.png': bluebeeImg,
-};
-
-const image = imageMap[src];
+const { href, image, title, role, text, tags = [], facts = [] } = Astro.props;
 ---
 
-<a href={href} class="group block">
-  <div class="flex flex-col lg:flex-row max-w-5xl rounded-xl bg-neutral-900/50 border border-white/[0.06] transition-all duration-300 ease-out hover:border-white/[0.12] hover:bg-neutral-900/80">
-    <div class="lg:w-[45%] shrink-0 overflow-hidden rounded-t-xl lg:rounded-t-none lg:rounded-l-xl flex items-end bg-neutral-900/50">
-      {image ? (
-        <Image
-          src={image}
-          alt={`${title} platform screenshot`}
-          class="w-full h-auto transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-          loading="lazy"
-        />
-      ) : (
-        <img
-          src={src}
-          alt={`${title} platform screenshot`}
-          class="w-full h-auto transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-          loading="lazy"
-        />
-      )}
-    </div>
-    <div class="flex-1 p-5 lg:p-8 flex flex-col justify-center gap-3">
-      <div class="flex items-center gap-2 text-lg font-medium text-white">
-        {title}
-        <svg class="h-3.5 w-3.5 text-gray-500 group-hover:text-gray-300 transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <title>External link</title>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
-        </svg>
-      </div>
-      <p class="text-gray-400 text-sm font-light leading-relaxed">{text}</p>
-    </div>
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  class="group grid overflow-hidden rounded-2xl border border-white/[0.08] bg-neutral-900/60 transition-colors duration-300 ease-out hover:border-white/[0.16] hover:bg-neutral-900/90 lg:grid-cols-[1.35fr_1fr]"
+>
+  <!-- The image sets the card height on desktop; if the text is ever taller, it fills the cell instead of leaving a gap. -->
+  <div class="overflow-hidden bg-neutral-900 lg:relative">
+    <Image
+      src={image}
+      alt={`${title} app screenshots`}
+      widths={[640, 960, 1280]}
+      sizes="(min-width: 1024px) 560px, 100vw"
+      class="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02] lg:absolute lg:inset-0 lg:h-full lg:object-cover"
+      loading="lazy"
+    />
+    <!-- Reserves the image's 2:1 height on desktop, where the image itself is absolutely positioned. -->
+    <div class="hidden aspect-[2/1] lg:block" aria-hidden="true"></div>
+  </div>
+  <div class="flex flex-col justify-center gap-3 p-6 sm:p-7">
+    <p class="flex flex-wrap items-center gap-x-2 text-xs font-medium uppercase tracking-wider text-gray-400">
+      <span>{role}</span>
+      {
+        tags.map((tag) => (
+          <>
+            <span aria-hidden="true" class="text-gray-600">·</span>
+            <span>{tag}</span>
+          </>
+        ))
+      }
+    </p>
+    <h3 class="flex items-center gap-2 text-2xl font-semibold tracking-tight text-white">
+      {title}
+      <ArrowIcon class="h-4 w-4 shrink-0 text-gray-500 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+    </h3>
+    <p class="text-[15px] leading-relaxed text-gray-300">{text}</p>
+    {
+      facts.length > 0 && (
+        <ul class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-gray-300">
+          {facts.map((fact) => (
+            <li>{fact}</li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </a>

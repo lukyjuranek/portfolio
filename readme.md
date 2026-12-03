@@ -23,12 +23,18 @@ npm run preview
 ```
 /
 ├── public/
-│   ├── img/          # Images and assets
-│   └── lib/          # Fonts and external libraries
+│   ├── docs/         # CV
+│   ├── img/          # Favicon and logos served as-is
+│   └── og.jpg        # Social preview image (1200x630)
 ├── src/
+│   ├── assets/img/   # Images optimized at build time
 │   ├── components/   # Astro components
-│   │   ├── ProjectCard.astro
+│   │   ├── Navigation.astro
+│   │   ├── ProjectCard.astro   # Featured project card
+│   │   ├── ProjectList.astro   # Compact "More projects" list
 │   │   └── StartupCard.astro
+│   ├── data/
+│   │   └── projects.ts # All project content: edit this to add/reorder projects
 │   ├── layouts/      # Page layouts
 │   │   └── BaseLayout.astro
 │   └── pages/        # Pages (file-based routing)

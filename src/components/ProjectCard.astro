@@ -1,115 +1,63 @@
 ---
-import { Image } from 'astro:assets';
-import aroaImg from '../assets/img/aroa.png';
-import bluebeeImg from '../assets/img/bluebee.png';
-import thumbnail1Img from '../assets/img/thumbnail-1.jpg';
-import thumbnail2Img from '../assets/img/thumbnail-2.png';
-import thumbnail3Img from '../assets/img/thumbnail-3.png';
-import thumbnail4Img from '../assets/img/thumbnail-4.png';
-import thumbnail5Img from '../assets/img/thumbnail-5.png';
-import thumbnail6Img from '../assets/img/thumbnail-6.png';
-import thumbnail7Img from '../assets/img/thumbnail-7.png';
-import thumbnail8Img from '../assets/img/thumbnail-8.png';
-import thumbnail10Img from '../assets/img/thumbnail-10.png';
-import thumbnail11Img from '../assets/img/thumbnail-11.png';
-import thumbnail12Img from '../assets/img/thumbnail-12.png';
-import thumbnail13Img from '../assets/img/thumbnail-13.png';
-import thumbnail14Img from '../assets/img/thumbnail-14.png';
-import thumbnail15Img from '../assets/img/thumbnail-15.png';
-import thumbnail16Img from '../assets/img/thumbnail-16.png';
-import thumbnail17Img from '../assets/img/thumbnail-17.png';
-import thumbnail18Img from '../assets/img/thumbnail-18.png';
-import thumbnail19Img from '../assets/img/thumbnail-19.png';
-import thumbnail20Img from '../assets/img/thumbnail-20.png';
+import { Image } from "astro:assets";
+import type { FeaturedProject } from "../data/projects";
+import StackList from "./StackList.astro";
+import ArrowIcon from "./ArrowIcon.astro";
 
 interface Props {
-  href?: string;
-  src: string;
-  title: string;
-  text: string;
-  tag?: 'WEB' | 'GAME' | 'APP' | 'OTHER' | 'ML' | 'CLI';
-  year?: number;
+  project: FeaturedProject;
 }
 
-const { href, src, title, text, tag = 'other', year } = Astro.props;
-
-const tagColors: Record<string, { bg: string; text: string; border: string }> = {
-  WEB: { bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/20' },
-  GAME: { bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/20' },
-  APP: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/20' },
-  OTHER: { bg: 'bg-gray-500/10', text: 'text-gray-400', border: 'border-gray-500/20' },
-  ML: { bg: 'bg-orange-500/10', text: 'text-orange-400', border: 'border-orange-500/20' },
-  CLI: { bg: 'bg-yellow-500/10', text: 'text-yellow-400', border: 'border-yellow-500/20' },
-};
-
-const tagColor = tagColors[tag] || tagColors.OTHER;
-
-// Map image paths to imported images
-const imageMap: Record<string, ImageMetadata> = {
-  '/img/thumbnail-1.jpg': thumbnail1Img,
-  '/img/thumbnail-2.png': thumbnail2Img,
-  '/img/thumbnail-3.png': thumbnail3Img,
-  '/img/thumbnail-4.png': thumbnail4Img,
-  '/img/thumbnail-5.png': thumbnail5Img,
-  '/img/thumbnail-6.png': thumbnail6Img,
-  '/img/thumbnail-7.png': thumbnail7Img,
-  '/img/thumbnail-8.png': thumbnail8Img,
-  '/img/thumbnail-10.png': thumbnail10Img,
-  '/img/thumbnail-11.png': thumbnail11Img,
-  '/img/thumbnail-12.png': thumbnail12Img,
-  '/img/thumbnail-13.png': thumbnail13Img,
-  '/img/thumbnail-14.png': thumbnail14Img,
-  '/img/thumbnail-15.png': thumbnail15Img,
-  '/img/thumbnail-16.png': thumbnail16Img,
-  '/img/thumbnail-17.png': thumbnail17Img,
-  '/img/thumbnail-18.png': thumbnail18Img,
-  '/img/thumbnail-19.png': thumbnail19Img,
-  '/img/thumbnail-20.png': thumbnail20Img,
-};
-
-const image = imageMap[src];
+const { project } = Astro.props;
+const { href, image, title, description, type, stack, year, highlight } = project;
+const isLink = Boolean(href && href.trim() !== "");
+const Tag = isLink ? "a" : "div";
+const linkAttrs = isLink ? { href, target: "_blank", rel: "noopener" } : {};
 ---
 
-<a href={href} class="group block">
-  <div class="h-full rounded-xl bg-neutral-900/50 border border-white/[0.06] transition-all duration-300 ease-out hover:border-white/[0.12] hover:bg-neutral-900/80">
-    <div class="relative overflow-hidden rounded-t-xl">
-      {image ? (
-        <Image
-          src={image}
-          alt={title}
-          class="w-full h-auto transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-          loading="lazy"
-        />
-      ) : (
-        <img
-          src={src}
-          alt={title}
-          class="w-full h-auto transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-          loading="lazy"
-        />
-      )}
-    </div>
-    <div class="p-5 flex flex-col gap-3">
-      <div class="flex flex-row sm:flex-row sm:items-center justify-between">
-        <div class="flex items-center gap-2 text-lg font-medium text-white">
-          {title}
-          {href && href.trim() !== '' && (
-            <svg class="h-3.5 w-3.5 text-gray-500 group-hover:text-gray-300 transition-colors flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
-              <title>External link</title>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
-            </svg>
-          )}
-        </div>
-        {tag && (
-          <span class={`${tagColor.bg} ${tagColor.text} ${tagColor.border} text-xs px-3 pb-1 pt-[6px] rounded-full border tracking-wide whitespace-nowrap self-start sm:self-auto`}>
-            {tag}
-          </span>
-        )}
-      </div>
-      <div class="text-gray-400 text-sm font-light leading-relaxed">{text}</div>
-      {year && (
-        <div class="text-gray-500 text-xs font-light mt-1">{year}</div>
-      )}
-    </div>
+<Tag
+  {...linkAttrs}
+  class:list={[
+    "group flex h-full flex-col overflow-hidden rounded-xl border border-white/[0.06] bg-neutral-900/50",
+    isLink && "transition-colors duration-300 ease-out hover:border-white/[0.14] hover:bg-neutral-900/80",
+  ]}
+>
+  <div class="aspect-[2/1] overflow-hidden border-b border-white/[0.06] bg-neutral-900">
+    <Image
+      src={image}
+      alt={`${title} screenshot`}
+      widths={[480, 720, 960]}
+      sizes="(min-width: 1024px) 480px, (min-width: 768px) 50vw, 100vw"
+      class:list={[
+        "h-full w-full object-cover",
+        isLink && "transition-transform duration-300 ease-out group-hover:scale-[1.03]",
+      ]}
+      loading="lazy"
+    />
   </div>
-</a>
+  <div class="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+    <div class="flex items-center gap-2 text-xs text-gray-400">
+      <span class="font-medium uppercase tracking-wider">{type}</span>
+      {year && (
+        <>
+          <span aria-hidden="true" class="text-gray-600">·</span>
+          <span>{year}</span>
+        </>
+      )}
+      {highlight && (
+        <>
+          <span aria-hidden="true" class="text-gray-600">·</span>
+          <span class="text-gray-300">{highlight}</span>
+        </>
+      )}
+    </div>
+    <h3 class="flex items-center gap-1.5 text-lg font-medium text-white">
+      {title}
+      {isLink && (
+        <ArrowIcon class="h-3.5 w-3.5 shrink-0 text-gray-500 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+      )}
+    </h3>
+    <p class="text-sm leading-relaxed text-gray-400">{description}</p>
+    <StackList items={stack} class="mt-auto pt-2" />
+  </div>
+</Tag>
